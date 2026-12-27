@@ -1,4 +1,7 @@
-<!DOCTYPE html>
+---
+layout: null
+---
+{% assign p = site.data.profile %}<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -67,7 +70,7 @@ section{padding-block:104px}.head{display:grid;gap:16px;margin-bottom:48px;max-w
 <i class="prog" id="prog" aria-hidden="true"></i>
 <header class="nav">
   <b>Shanal Mendis</b>
-  <nav aria-label="Page"><ul><li><a href="#results">Results</a></li><li><a href="#destinations">Destinations</a></li><li><a href="#services">Services</a></li><li><a href="#agents">AI agents</a></li><li><a href="#career">Career</a></li><li><a href="#certifications">Certifications</a></li></ul></nav>
+  <nav aria-label="Page"><ul><li><a href="#results">Results</a></li><li><a href="#destinations">Destinations</a></li><li><a href="#services">Services</a></li><li><a href="#agents">AI agents</a></li><li><a href="#career">Career</a></li><li><a href="#certifications">Certifications</a></li>{% if site.posts.size > 0 %}<li><a href="/insights/">Insights</a></li>{% endif %}</ul></nav>
   <a class="cta" href="#contact">Work with me</a>
 </header>
 
@@ -111,9 +114,9 @@ h1 span{display:block;overflow:hidden}h1 span i{display:block;font-style:normal;
   </div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <span class="kicker">Luxury hospitality digital marketer · Dubai</span>
+      <span class="kicker">{{ p.role_line | escape }}</span>
       <h1><span><i>Shanal</i></span><span><i>Mendis</i></span></h1>
-      <p class="tag">I turn hotel media budgets into <em>direct bookings.</em></p>
+      <p class="tag">{{ p.tagline_start | escape }} <em>{{ p.tagline_accent | escape }}</em></p>
       <div class="hero-actions"><a class="btn" href="#contact">Work with me</a><a class="btn ghost" href="#results">See the results</a></div>
       <div class="dest" role="tablist" aria-label="Where I have worked"><span>Where I have worked</span>
         <button role="tab" aria-selected="true" data-dest="dubai">Dubai</button><button role="tab" aria-selected="false" data-dest="maldives">Maldives</button><button role="tab" aria-selected="false" data-dest="srilanka">Sri Lanka</button>
@@ -128,11 +131,8 @@ h1 span{display:block;overflow:hidden}h1 span i{display:block;font-style:normal;
       </div>
     </figure>
   </div>
-  <div class="wrap hero-stats" aria-label="Headline results">
-    <div class="hs"><b>$1.2M</b><span>annual media budget I manage</span></div>
-    <div class="hs"><b>12.5x</b><span>return on Brand.com campaigns</span></div>
-    <div class="hs"><b>40x+</b><span>return on OTA advertising</span></div>
-    <div class="hs"><b>6+ yrs</b><span>UAE, Maldives and Sri Lanka</span></div>
+  <div class="wrap hero-stats" aria-label="Headline results">{% for s in p.hero_stats %}
+    <div class="hs"><b>{{ s.value | escape }}</b><span>{{ s.label | escape }}</span></div>{% endfor %}
   </div>
 </section>
 
@@ -239,7 +239,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:30px}
         <label for="budget"><span>Your monthly media budget <output id="budgetOut" for="budget">$40,000</output></span><input type="range" id="budget" min="5000" max="150000" step="5000" value="40000"></label>
         <div class="seg" role="group" aria-label="Return scenario"><button type="button" aria-pressed="false" data-roas="10">10x · Maldives</button><button type="button" aria-pressed="true" data-roas="12.5">12.5x · Dubai</button><button type="button" aria-pressed="false" data-roas="30">30x · Singapore search</button></div>
         <div class="mk"><span class="mk-l">Where your guests come from</span>
-          <div class="mk-row" role="group" aria-label="Guest source market"><button type="button" aria-pressed="true" data-mk="all">All markets</button><button type="button" aria-pressed="false" data-mk="uk">UK</button><button type="button" aria-pressed="false" data-mk="eu">Europe</button><button type="button" aria-pressed="false" data-mk="de">Germany</button><button type="button" aria-pressed="false" data-mk="us">USA</button><button type="button" aria-pressed="false" data-mk="ru">Russia</button><button type="button" aria-pressed="false" data-mk="lk">Sri Lanka</button></div></div>
+          <div class="mk-row" role="group" aria-label="Guest source market"><button type="button" aria-pressed="true" data-mk="all">All markets</button>{% for m in p.markets %}<button type="button" aria-pressed="false" data-mk="{{ m.key }}">{{ m.name | escape }}</button>{% endfor %}</div></div>
         <small>An illustration, not a forecast. Returns are from my past campaigns. Click costs per market are estimates for luxury hotel search ads, scaled from published 2026 country benchmarks. Your result depends on rates, demand, season and tracking.</small>
       </div>
       <div class="out" aria-live="polite">
@@ -398,13 +398,8 @@ input[type=range]{width:100%;accent-color:var(--gold);height:30px}
 <section class="dark" id="certifications">
   <div class="wrap">
     <div class="head rv"><span class="kicker">Certifications</span><h2>Certified by <em>the platforms</em></h2></div>
-    <div class="certs">
-      <div class="cert new rv"><i data-ci="hubspot"></i><div><h3>AEO Fundamentals</h3><p>HubSpot Academy</p></div></div>
-      <div class="cert rv"><i data-ci="googleads"></i><div><h3>Google Ads Search</h3><p>Google</p></div></div>
-      <div class="cert rv"><i data-ci="googleads"></i><div><h3>Google Ads Display</h3><p>Google</p></div></div>
-      <div class="cert rv"><i data-ci="meta"></i><div><h3>Meta Blueprint</h3><p>Meta Certified Digital Marketing Associate</p></div></div>
-      <div class="cert rv"><i data-ci="google"></i><div><h3>Google Digital Garage</h3><p>Google</p></div></div>
-      <div class="cert rv"><i data-ci="googleads"></i><div><h3>AI Powered Performance Ads</h3><p>Google Skillshop</p></div></div>
+    <div class="certs">{% for c in p.certifications %}
+      <div class="cert{% if c.highlight %} new{% endif %} rv"><i data-ci="{{ c.icon }}"></i><div><h3>{{ c.name | escape }}</h3><p>{{ c.issuer | escape }}</p></div></div>{% endfor %}
     </div>
   </div>
 </section>
@@ -450,6 +445,27 @@ input[type=range]{width:100%;accent-color:var(--gold);height:30px}
   </div>
 </section>
 
+{% assign live = site.posts %}{% if live.size > 0 %}
+<style>
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.in{display:grid;gap:12px;align-content:start;padding:26px;border-radius:26px;background:var(--paper);border:1px solid var(--line);text-decoration:none;transition:transform .35s,box-shadow .35s;min-width:0}
+.in:hover{transform:translateY(-6px);box-shadow:0 30px 50px -34px rgba(12,31,28,.55)}
+.in img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
+.in small{font:800 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep)}
+.in h3{font:800 24px/1.08 var(--display);font-stretch:92%}.in p{margin:0;color:var(--muted);font-size:15px}
+.ins-more{margin-top:24px}
+@media (max-width:900px){.ins{grid-template-columns:1fr}}
+</style>
+<section id="insights" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Insights</span><h2>Notes from <em>the hotel floor</em></h2></div>
+    <div class="ins">{% for post in live limit:3 %}
+      <a class="in rv" href="{{ post.url }}">{% if post.cover %}<img src="{{ post.cover }}" alt="" loading="lazy">{% endif %}<small>{{ post.category | default: "Blog" | escape }} · {{ post.date | date: "%-d %b %Y" }}</small><h3>{{ post.title | escape }}</h3><p>{{ post.description | escape }}</p></a>{% endfor %}
+    </div>
+    <p class="ins-more"><a class="btn" href="/insights/">All insights</a></p>
+  </div>
+</section>
+{% endif %}
 <style>
 .faq-sec{padding-top:0}
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
@@ -509,9 +525,9 @@ details p{margin:12px 0 0;color:var(--muted);max-width:66ch;font-size:16px}
     <h2 style="margin-top:18px">Let's fill <em>your rooms.</em></h2>
     <p class="intro">Hiring for a hotel marketing role, or need a second pair of eyes on your paid media, OTA ads or AI search visibility? Tell me the property and the goal.</p>
     <div class="slip">
-      <div><small>Email</small><span class="val" id="email">mendishanal@gmail.com</span><button class="copy" type="button" data-copy="email">Copy</button></div>
-      <div><small>Phone · WhatsApp</small><span class="val" id="phone">+971 50 158 6501</span><button class="copy" type="button" data-copy="phone">Copy</button></div>
-      <div><small>LinkedIn</small><a class="val" href="https://www.linkedin.com/in/shanal-mendis/" target="_blank" rel="noopener">in/shanal-mendis</a></div>
+      <div><small>Email</small><span class="val" id="email">{{ p.contact.email | escape }}</span><button class="copy" type="button" data-copy="email">Copy</button></div>
+      <div><small>Phone · WhatsApp</small><span class="val" id="phone">{{ p.contact.phone | escape }}</span><button class="copy" type="button" data-copy="phone">Copy</button></div>
+      <div><small>LinkedIn</small><a class="val" href="{{ p.contact.linkedin_url | escape }}" target="_blank" rel="noopener">{{ p.contact.linkedin_label | escape }}</a></div>
     </div>
     <div class="foot"><span>Dubai · United Arab Emirates</span><span>Updated December 2026</span></div>
   </div>
@@ -605,13 +621,7 @@ var budget=$('#budget'),roas=12.5;
 function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
 function calc(){var b=+budget.value,r=b*roas;$('#budgetOut').textContent=money(b);$('#rev').textContent=money(r);
   var y=r*12;$('#revYear').textContent=y>=1e6?'$'+(y/1e6).toFixed(1)+'M':money(y);$('#perDollar').textContent='$'+roas.toFixed(2);}
-var MK={
-uk:[1.0,2.5,'UK guests: Google Search, Performance Max and Meta, tracked in GA4.'],
-eu:[0.5,1.5,'Europe varies by country. France, Italy and Spain sit at the lower end, the Nordics and Switzerland higher.'],
-de:[0.6,1.6,'German guests respond to German language ads and landing pages. Google Search and metasearch lead.'],
-us:[2.0,5.0,'The most expensive clicks, and usually the highest booking values to match.'],
-ru:[0.4,1.2,'Google Ads does not serve Russia, so this market runs on Yandex Ads and is tracked in Yandex Metrica.'],
-lk:[0.1,0.4,'Low cost clicks for local stays, dining and events. Meta usually leads, with Google Search for intent.']},mk='all';
+var MK={ {% for m in p.markets %}{{ m.key | jsonify }}:[{{ m.cpc_low }},{{ m.cpc_high }},{{ m.note | jsonify }}]{% unless forloop.last %},{% endunless %}{% endfor %} },mk='all';
 function clicksFmt(n){return n>=1000?(Math.round(n/100)/10).toLocaleString('en-US')+'K':Math.round(n).toLocaleString('en-US')}
 function mkCalc(){var o=$('#mkout');if(mk==='all'){o.hidden=true;return}o.hidden=false;var m=MK[mk],b=+budget.value;
   $('#mkCpc').textContent='$'+m[0].toFixed(2)+' to $'+m[1].toFixed(2);$('#mkClicks').textContent=clicksFmt(b/m[1])+' to '+clicksFmt(b/m[0]);$('#mkNote').textContent=m[2];}

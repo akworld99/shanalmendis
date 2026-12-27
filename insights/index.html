@@ -1,0 +1,40 @@
+---
+layout: null
+title: Insights
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel marketing insights and tips · Shanal Mendis</title>
+<meta name="description" content="Practical notes on hotel paid media, OTA ads, direct bookings, SEO and AI search from Shanal Mendis, luxury hospitality digital marketer in Dubai.">
+<link rel="canonical" href="https://shanalmendis.com/insights/">
+<meta property="og:title" content="Hotel marketing insights · Shanal Mendis"><meta property="og:image" content="https://shanalmendis.com/og.jpg"><meta property="og:url" content="https://shanalmendis.com/insights/">
+<link rel="stylesheet" href="/assets/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Blog","name":"Hotel marketing insights by Shanal Mendis","url":"https://shanalmendis.com/insights/","author":{"@type":"Person","name":"Shanal Mendis","url":"https://shanalmendis.com/"},"blogPost":[{% for post in site.posts %}{"@type":"BlogPosting","headline":{{ post.title | jsonify }},"url":"{{ post.url | absolute_url }}","datePublished":"{{ post.date | date_to_xmlschema }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>
+</head>
+<body>
+{% include nav.html %}
+<main class="wrap">
+  <div class="hero">
+    <span class="kicker">Insights</span>
+    <h1>Notes from <em>the hotel floor</em></h1>
+    <p class="lede">Practical notes on paid media, OTA ads, direct bookings, SEO and AI search for hotels, resorts and restaurants.</p>
+    <div class="filters" role="group" aria-label="Filter posts"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="Blog">Blog</button><button type="button" aria-pressed="false" data-f="Tip">Tips</button></div>
+  </div>
+  <div class="grid" id="grid">{% for post in site.posts %}
+    <a class="card" href="{{ post.url }}" data-cat="{{ post.category | default: 'Blog' | escape }}">{% if post.cover %}<img src="{{ post.cover }}" alt="" loading="lazy">{% endif %}<small>{{ post.category | default: "Blog" | escape }} · {{ post.date | date: "%-d %b %Y" }}</small><h2>{{ post.title | escape }}</h2><p>{{ post.description | escape }}</p></a>{% endfor %}
+    {% if site.posts.size == 0 %}<p class="empty">First posts are on the way.</p>{% endif %}
+  </div>
+</main>
+<footer><div class="wrap"><a href="/">shanalmendis.com</a></div></footer>
+<script>
+document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;
+  document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  document.querySelectorAll('#grid .card').forEach(function(c){c.hidden=!(f==='all'||c.dataset.cat===f)})})});
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+title: Shanal Mendis
+description: Luxury hospitality digital marketer in Dubai. Performance marketing, hotel ecommerce, SEO and AI search.
+url: https://shanalmendis.com
+timezone: Asia/Dubai
+permalink: /insights/:title/
+markdown: kramdown
+plugins:
+  - jekyll-sitemap
+exclude:
+  - README.md
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: admin }
+    values: { sitemap: false }

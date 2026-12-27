@@ -1,0 +1,27 @@
+role_line: Luxury hospitality digital marketer · Dubai
+tagline_start: I turn hotel media budgets into
+tagline_accent: direct bookings.
+hero_stats:
+  - { value: "$1.2M", label: annual media budget I manage }
+  - { value: "12.5x", label: return on Brand.com campaigns }
+  - { value: "40x+", label: return on OTA advertising }
+  - { value: "6+ yrs", label: "UAE, Maldives and Sri Lanka" }
+contact:
+  email: mendishanal@gmail.com
+  phone: "+971 50 158 6501"
+  linkedin_url: https://www.linkedin.com/in/shanal-mendis/
+  linkedin_label: in/shanal-mendis
+certifications:
+  - { name: AEO Fundamentals, issuer: HubSpot Academy, icon: hubspot, highlight: true }
+  - { name: Google Ads Search, issuer: Google, icon: googleads, highlight: false }
+  - { name: Google Ads Display, issuer: Google, icon: googleads, highlight: false }
+  - { name: Meta Blueprint, issuer: Meta Certified Digital Marketing Associate, icon: meta, highlight: false }
+  - { name: Google Digital Garage, issuer: Google, icon: google, highlight: false }
+  - { name: AI Powered Performance Ads, issuer: Google Skillshop, icon: googleads, highlight: false }
+markets:
+  - { key: uk, name: UK, cpc_low: 1.0, cpc_high: 2.5, note: "UK guests: Google Search, Performance Max and Meta, tracked in GA4." }
+  - { key: eu, name: Europe, cpc_low: 0.5, cpc_high: 1.5, note: "Europe varies by country. France, Italy and Spain sit at the lower end, the Nordics and Switzerland higher." }
+  - { key: de, name: Germany, cpc_low: 0.6, cpc_high: 1.6, note: "German guests respond to German language ads and landing pages. Google Search and metasearch lead." }
+  - { key: us, name: USA, cpc_low: 2.0, cpc_high: 5.0, note: "The most expensive clicks, and usually the highest booking values to match." }
+  - { key: ru, name: Russia, cpc_low: 0.4, cpc_high: 1.2, note: "Google Ads does not serve Russia, so this market runs on Yandex Ads and is tracked in Yandex Metrica." }
+  - { key: lk, name: Sri Lanka, cpc_low: 0.1, cpc_high: 0.4, note: "Low cost clicks for local stays, dining and events. Meta usually leads, with Google Search for intent." }

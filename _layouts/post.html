@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · Shanal Mendis</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="article"><meta property="og:title" content="{{ page.title | escape }}"><meta property="og:description" content="{{ page.description | escape }}"><meta property="og:url" content="{{ page.url | absolute_url }}"><meta property="og:image" content="{% if page.cover %}{{ page.cover | absolute_url }}{% else %}{{ '/og.jpg' | absolute_url }}{% endif %}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.last_modified_at | default: page.date | date_to_xmlschema }}","mainEntityOfPage":"{{ page.url | absolute_url }}","image":"{% if page.cover %}{{ page.cover | absolute_url }}{% else %}{{ '/og.jpg' | absolute_url }}{% endif %}","articleSection":{{ page.category | default: "Blog" | jsonify }},"author":{"@type":"Person","name":"Shanal Mendis","url":"https://shanalmendis.com/","jobTitle":"Cluster Assistant Digital Marketing Manager"},"publisher":{"@type":"Person","name":"Shanal Mendis","url":"https://shanalmendis.com/"}}
+</script>
+</head>
+<body>
+{% include nav.html %}
+<main>
+  <article>
+    <div class="wrap narrow hero">
+      <span class="kicker">{{ page.category | default: "Blog" | escape }}</span>
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.description %}<p class="lede">{{ page.description | escape }}</p>{% endif %}
+      <div class="meta"><img src="/shanal.jpg" alt="" width="44" height="44"><span>Shanal Mendis</span><span>{{ page.date | date: "%-d %B %Y" }}</span><span>{{ content | number_of_words | divided_by: 200 | plus: 1 }} min read</span></div>
+    </div>
+    {% if page.cover %}<div class="wrap"><img class="cover" src="{{ page.cover }}" alt=""></div>{% endif %}
+    <div class="wrap narrow post">{{ content }}</div>
+  </article>
+  <div class="wrap narrow">
+    <aside class="cta-card"><h2>Want this done for <em>your</em> hotel?</h2><p>I help luxury hotels, resorts and restaurants turn media budgets into direct bookings. Open to senior roles, consulting and project work.</p><a class="btn" href="/#contact">Work with me</a></aside>
+  </div>
+</main>
+<footer><div class="wrap narrow"><a href="/insights/">All insights</a> · <a href="/">shanalmendis.com</a></div></footer>
+</body>
+</html>
